@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate | Human-Made Certified</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-2">
+                <span class="text-3xl">✓</span>
+                <span class="font-bold text-xl">Human-Made Certified</span>
+            </a>
+            <div class="space-x-4">
+                <a href="/" class="text-gray-600 hover:text-gray-900 transition">Home</a>
+                <a href="/#pricing" class="text-gray-600 hover:text-gray-900 transition">Pricing</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-16">
+        <h1 class="text-4xl font-bold text-center text-gray-900 mb-4">Verify a Certificate</h1>
+        <p class="text-gray-600 text-center mb-12">Enter the certificate ID to verify its authenticity</p>
+
+        <!-- Search Form -->
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-12">
+            <form id="verifyForm" class="flex flex-col md:flex-row gap-4">
+                <input 
+                    type="text" 
+                    id="certId" 
+                    placeholder="Enter Certificate ID (e.g., HMC-2026-0001)"
+                    class="flex-1 border-2 border-gray-200 rounded-lg px-4 py-3 focus:border-green-500 focus:outline-none text-lg"
+                >
+                <button 
+                    type="submit"
+                    class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition"
+                >
+                    Verify Certificate
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Section (Hidden by default) -->
+        <div id="resultSection" class="hidden">
+            <!-- Valid Certificate -->
+            <div id="validCert" class="hidden bg-white rounded-xl shadow-lg p-8">
+                <div class="flex items-center justify-center mb-6">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
+                        <span class="text-4xl">✓</span>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-bold text-center text-green-600 mb-4">Certificate Verified</h2>
+                <div class="bg-green-50 rounded-lg p-6 mb-6">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-gray-500 text-sm">Certificate ID</span>
+                            <p class="font-semibold text-gray-900" id="resultId">HMC-2026-0001</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">Status</span>
+                            <p class="font-semibold text-green-600">✓ Valid & Active</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">Content Type</span>
+                            <p class="font-semibold text-gray-900" id="resultType">Article</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">Certification Date</span>
+                            <p class="font-semibold text-gray-900" id="resultDate">March 15, 2026</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">Creator</span>
+                            <p class="font-semibold text-gray-900" id="resultCreator">John Smith</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-sm">Content Hash</span>
+                            <p class="font-mono text-sm text-gray-600" id="resultHash">a7b3c...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-gray-600 mb-4">This certificate confirms the above content was created by a verified human creator.</p>
+                    <button class="text-green-600 font-semibold hover:underline">
+                        View Full Certificate →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Invalid Certificate -->
+            <div id="invalidCert" class="hidden bg-white rounded-xl shadow-lg p-8">
+                <div class="flex items-center justify-center mb-6">
+                    <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center">
+                        <span class="text-4xl">✗</span>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-bold text-center text-red-600 mb-4">Certificate Not Found</h2>
+                <p class="text-center text-gray-600 mb-6">
+                    The certificate ID you entered could not be found in our database. 
+                    Please check the ID and try again.
+                </p>
+                <div class="text-center">
+                    <button 
+                        onclick="document.getElementById('certId').value=''; document.getElementById('resultSection').classList.add('hidden');"
+                        class="text-green-600 font-semibold hover:underline"
+                    >
+                        ← Try Another ID
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Certificates -->
+        <div class="mt-16">
+            <h3 class="text-xl font-semibold text-gray-900 mb-6">Sample Certificate IDs (for testing)</h3>
+            <div class="grid md:grid-cols-3 gap-4">
+                <button 
+                    onclick="document.getElementById('certId').value='HMC-2026-0001';"
+                    class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition text-left"
+                >
+                    <div class="font-mono text-green-600 mb-1">HMC-2026-0001</div>
+                    <div class="text-sm text-gray-500">Article by John Smith</div>
+                </button>
+                <button 
+                    onclick="document.getElementById('certId').value='HMC-2026-0042';"
+                    class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition text-left"
+                >
+                    <div class="font-mono text-green-600 mb-1">HMC-2026-0042</div>
+                    <div class="text-sm text-gray-500">Artwork by Emily Chen</div>
+                </button>
+                <button 
+                    onclick="document.getElementById('certId').value='HMC-2026-0089';"
+                    class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition text-left"
+                >
+                    <div class="font-mono text-green-600 mb-1">HMC-2026-0089</div>
+                    <div class="text-sm text-gray-500">Music by Alex Rivera</div>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 px-4 mt-16">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-sm">© 2026 Human-Made Certified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample certificate database
+        const certificates = {
+            'HMC-2026-0001': {
+                type: 'Article',
+                date: 'March 15, 2026',
+                creator: 'John Smith',
+                hash: 'a7b3c8d2e1f4...'
+            },
+            'HMC-2026-0042': {
+                type: 'Artwork',
+                date: 'March 12, 2026',
+                creator: 'Emily Chen',
+                hash: 'f9e8d7c6b5a4...'
+            },
+            'HMC-2026-0089': {
+                type: 'Music',
+                date: 'March 10, 2026',
+                creator: 'Alex Rivera',
+                hash: '1a2b3c4d5e6f...'
+            }
+        };
+
+        document.getElementById('verifyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const certId = document.getElementById('certId').value.trim().toUpperCase();
+            const resultSection = document.getElementById('resultSection');
+            const validCert = document.getElementById('validCert');
+            const invalidCert = document.getElementById('invalidCert');
+
+            resultSection.classList.remove('hidden');
+            
+            if (certificates[certId]) {
+                const cert = certificates[certId];
+                document.getElementById('resultId').textContent = certId;
+                document.getElementById('resultType').textContent = cert.type;
+                document.getElementById('resultDate').textContent = cert.date;
+                document.getElementById('resultCreator').textContent = cert.creator;
+                document.getElementById('resultHash').textContent = cert.hash;
+                
+                validCert.classList.remove('hidden');
+                invalidCert.classList.add('hidden');
+            } else {
+                validCert.classList.add('hidden');
+                invalidCert.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

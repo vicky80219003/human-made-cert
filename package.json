@@ -1,0 +1,16 @@
+# 🚀 部署配置文件
+
+{
+  "name": "human-made-cert",
+  "version": "1.0.0",
+  "description": "AI-Free Certification Service",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": ["ai-free", "human-made", "certification", "verification"],
+  "author": "Victoria Queen Digital Empire",
+  "license": "MIT"
+}
